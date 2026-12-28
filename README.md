@@ -22,9 +22,9 @@ DDR3 có ba vùng cho khung đang ghi, khung chờ và khung đang hiển thị.
 
 ## Phần xử lý của đề tài 68
 
-- [rgb565_to_gray.sv](local/gray68_640/rgb565_to_gray.sv) mở rộng ba kênh lên 8 bit, nhân với trọng số rồi cộng và làm tròn. Ba tầng thanh ghi cho phép nhận một pixel mỗi chu kỳ.
-- [gray_video.sv](local/gray68_640/gray_video.sv) cân bằng độ trễ hai nhánh, chốt SW0 và SW1 ở cạnh xuống VSYNC. Chế độ xám xuất cùng một mức cho R, G và B.
-- [video_lines.sv](local/gray68_640/video_lines.sv) cấp pixel cho tầng xử lý. [top.sv](local/gray68_640/top.sv) kết nối camera, bộ nhớ và VGA.
+- [rgb565_to_gray.sv](rgb565_to_gray.sv) mở rộng ba kênh lên 8 bit, nhân với trọng số rồi cộng và làm tròn. Ba tầng thanh ghi cho phép nhận một pixel mỗi chu kỳ.
+- [gray_video.sv](gray_video.sv) cân bằng độ trễ hai nhánh, chốt SW0 và SW1 ở cạnh xuống VSYNC. Chế độ xám xuất cùng một mức cho R, G và B.
+- [video_lines.sv](video_lines.sv) cấp pixel cho tầng xử lý. [top.sv](top.sv) kết nối camera, bộ nhớ và VGA.
 
 ```text
 Y8 = (77 × R8 + 150 × G8 + 29 × B8 + 128) >> 8
@@ -34,9 +34,9 @@ Ví dụ màu đỏ 0xF800 cho Y8 = 77. Khi tắt làm mịn, bốn bit cao củ
 
 ## Chạy trên board
 
-Dùng Digilent Arty A7-35T, OV7670, Pmod VGA và Vivado 2022.2. Xem [sơ đồ chân](local/gray68_640/pins.xdc) trước khi cắm. JA mang dữ liệu camera, JB mang tín hiệu điều khiển, JC và JD nối Pmod VGA.
+Dùng Digilent Arty A7-35T, OV7670, Pmod VGA và Vivado 2022.2. Xem [sơ đồ chân](pins.xdc) trước khi cắm. JA mang dữ liệu camera, JB mang tín hiệu điều khiển, JC và JD nối Pmod VGA.
 
-1. Mở Hardware Manager, kết nối board rồi chọn Program Device với [bitstream/top.bit](bitstream/top.bit).
+1. Mở Hardware Manager, kết nối board rồi chọn Program Device với [top.bit](top.bit).
 2. Đặt SW0 = 1 và SW1 = SW2 = SW3 = 0. Nhấn và thả BTN0 để cấu hình lại nếu cần.
 3. LED0, LED1 và LED2 lần lượt báo đã cấu hình camera, đã hiệu chỉnh DDR3 và có khung ảnh. LED3 báo lỗi đường dữ liệu hoặc cấu hình.
 4. Gạt SW1 lên 1 để xem ảnh xám. Giữ BTN1 để xem tám sọc chuẩn do FPGA tạo. Thử bật tắt SW0 trên vùng chuyển sắc bằng SW3 = 1. Trả SW3 về 0 để xem camera.
@@ -44,21 +44,20 @@ Dùng Digilent Arty A7-35T, OV7670, Pmod VGA và Vivado 2022.2. Xem [sơ đồ c
 
 ## Tạo lại project từ mã nguồn
 
-Tại thư mục gốc vừa giải nén, chạy trong Vivado 2022.2 Tcl Shell với đường dẫn ngắn, không dấu. Dùng thư mục mới nếu đã có project cùng tên.
+Mở Vivado 2022.2 Tcl Shell và chuyển đến thư mục chứa `create_ip.tcl`, `build.tcl` và `mig.prj`. Dùng đường dẫn ngắn, không dấu. Nếu đã có thư mục `vivado_gray68`, hãy giải nén mã nguồn vào một thư mục mới trước khi chạy.
 
 ```sh
-vivado -mode batch -source local/gray68_640/create_ip.tcl
-vivado -mode batch -source local/gray68_640/build.tcl
+vivado -mode batch -source create_ip.tcl
+vivado -mode batch -source build.tcl
 ```
 
 Lệnh đầu tạo project cho xc7a35ticsg324-1L và IP MIG 7 Series 4.2 từ mig.prj. Lệnh sau thêm RTL, XDC, tổng hợp, định tuyến và tạo file nạp trong `vivado_gray68/ov7670_gray68.runs/impl_1/top.bit`.
 
 ## Kiểm chứng
 
-Trong Vivado 2022.2 Tcl Shell, từ thư mục gốc có thể chạy riêng [bộ kiểm thử chuyển xám](local/gray68_640/tb_gray.sv) mà không cần board.
+Trong Vivado 2022.2 Tcl Shell, từ thư mục gốc có thể chạy riêng [bộ kiểm thử chuyển xám](tb_gray.sv) mà không cần board.
 
 ```sh
-cd local/gray68_640
 xvlog -sv rgb565_to_gray.sv rgb565_dither.sv gray_video.sv tb_gray.sv
 xelab tb_gray -s gray_test
 xsim gray_test -runall

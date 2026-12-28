@@ -1,5 +1,5 @@
 set here [file dirname [file normalize [info script]]]
-set root [file dirname [file dirname $here]]
+set root $here
 create_project ov7670_gray68 [file join $root vivado_gray68] -part xc7a35ticsg324-1L
 set_property target_language Verilog [current_project]
 set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]

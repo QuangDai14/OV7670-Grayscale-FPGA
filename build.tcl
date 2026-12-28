@@ -1,5 +1,5 @@
 set here [file dirname [file normalize [info script]]]
-set root [file dirname [file dirname $here]]
+set root $here
 open_project [file join $root vivado_gray68 ov7670_gray68.xpr]
 foreach n {clocks.sv debounce.sv sccb_master.sv vga_sync.sv ov7670_controller.sv sccb_verify.sv capture_rgb565.sv ddr_video.sv video_lines.sv rgb565_dither.sv rgb565_to_gray.sv gray_video.sv top.sv} {add_files [file join $here $n]}
 add_files -fileset constrs_1 [file join $here pins.xdc]
