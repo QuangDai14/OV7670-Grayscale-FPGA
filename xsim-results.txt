@@ -1,0 +1,13 @@
+Vivado XSim 2022.2 | OV7670 grayscale 640x480
+
+sim_ddr.log
+PASS DDR:      230432 write beats,       82560 read beats,      659200 display pixels; complete-frame ownership and stalled AXI
+PASS DDR FAULTS: AXI write error does not publish, next frame recovers, read error invalidates line
+
+sim_ddr_gray.log
+PASS DDR GRAYSCALE:      230432 write beats,       82560 read beats,      659200 display pixels; complete-frame ownership and stalled AXI
+PASS DDR FAULTS: AXI write error does not publish, next frame recovers, read error invalidates line
+
+sim_gray.log
+PASS GRAY:     4204335 pipeline checks; exhaustive RGB565 x16 positions x4 modes; gaps, reset, frame-latched switches, RGB/sync alignment
+ERROR vs rounded 0.299/0.587/0.114: max_abs=          1; counts(-1,0,+1)=       4565,      56315,       4656; signed_sum=         91
