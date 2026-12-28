@@ -4,6 +4,10 @@
 
 Camera OV7670 gửi ảnh RGB565 kích thước 640 × 480. FPGA lưu khung màu trong DDR3, tính độ sáng của từng điểm ảnh khi đọc ra và cho phép chuyển giữa ảnh màu và ảnh xám bằng SW1.
 
+## Báo cáo đề tài
+
+[Đọc báo cáo đề tài 68 – Đồng Quang Đại (PDF, 51 trang)](docs/Bao_cao_68_Dong_Quang_Dai_DT070106.pdf)
+
 ## Video Demo dự án
 https://github.com/user-attachments/assets/958453d7-832e-4899-977d-b96411ae713f
 
